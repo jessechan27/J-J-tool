@@ -521,7 +521,8 @@ body:not(.has-dataset) .has-data { display: none; }
    首頁：期末作業 Biostat Final Push Challenge（漫畫分格方塊）
    ========================================================== */
 .fpc .fpc-body { padding: 16px 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: stretch; }
-.fpc-banner { display: block; width: calc(50% - 10px); height: auto; margin: 0 auto; border: 4px solid #000; box-shadow: 6px 6px 0 #000; align-self: start; }
+.fpc-banner { display: block; width: 100%; height: auto; margin: 0; border: 4px solid #000; box-shadow: 6px 6px 0 #000; align-self: start; }
+.fpc-mid { display: grid; grid-template-columns: minmax(0, 1fr) calc(50% - 10px) minmax(0, 1fr); gap: 14px; align-items: center; }
 .fpc-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
 .fpc-panel { background: #fff; color: #000; border: 4px solid #000; box-shadow: 6px 6px 0 #000; padding: 0 12px 12px; }
 .fpc-panel.p1 { transform: rotate(-.8deg); } .fpc-panel.p2 { transform: rotate(.6deg); }
@@ -545,16 +546,19 @@ body:not(.has-dataset) .has-data { display: none; }
 .fpc-panel .dl-left { display: block; font-family: "VT323", "Courier New", monospace; font-size: 22px; color: var(--magenta); }
 .fpc-panel .dl-left.over { color: var(--danger); }
 @media (max-width: 900px) {
-  .fpc-panels { grid-template-columns: minmax(0, 1fr); } .fpc-banner { width: 100%; }
+  .fpc-panels { grid-template-columns: minmax(0, 1fr); } .fpc-mid { grid-template-columns: 1fr 1fr; } .fpc-banner { grid-column: 1 / -1; order: -1; }
   }
 
 /* ---------- 耶誕裝飾 ---------- */
 .xmas .win-body { text-align: center; background: linear-gradient(#0b1040, #2a1160); color: #fff; }
-.xmas .win-body p { margin: 6px 0 0; font-weight: bold; color: #ffd800; }
-.xmas .win-body .tiny { color: #fff; font-weight: normal; }
+.xmas .win-body p { margin: 8px 0 0; padding: 6px 4px; background: #fff8e8; border: 2px dashed #d11a2a; font-size: 16px; font-weight: 900; line-height: 1.5; color: #d11a2a; }
+.xmas .win-body .tiny { color: #d11a2a; font-weight: bold; }
+.xmas-red { color: #d11a2a; font-size: 1.35em; }
+.xmas-forest { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: end; margin-top: 18px; }
+.xmas-forest .xmas-tree:nth-child(even) svg { width: 70%; }
 .xmas-tree { display: block; width: 100%; padding: 4px 0; border: 0; background: none; cursor: pointer; }
 .xmas-tree:focus-visible { outline: 2px dotted #ffd800; }
-.xmas-tree svg { display: block; width: 126px; max-width: 80%; margin: 0 auto; }
+.xmas-tree svg { display: block; width: 252px; max-width: 100%; height: auto; margin: 0 auto; }
 .xmas-tree .lamp { animation: xmas-lamp 1.5s steps(1) infinite; }
 .xmas-tree .l1 { animation-delay: -.5s; } .xmas-tree .l2 { animation-delay: -1s; }
 @keyframes xmas-lamp { 0%, 100% { opacity: 1; } 33% { opacity: .25; } 66% { opacity: 1; } }
