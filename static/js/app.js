@@ -1010,7 +1010,6 @@ $("#fileInput").addEventListener("change", (e) => { const f = e.target.files[0];
   });
 })();
 $("#btnSample").addEventListener("click", loadSample);
-$("#btnSampleHome").addEventListener("click", loadSample);
 
 async function doUpload(file) {
   $("#pickerBlocked").hidden = true;

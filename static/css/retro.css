@@ -223,7 +223,6 @@ fieldset:disabled { opacity: .55; }
 legend { font-weight: bold; padding: 0 4px; }
 
 /* ---------- Home ---------- */
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; align-items: center; }
 .menace-deco { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
 .menace-deco span, .menace-row span {
   font-family: var(--pixel); font-size: 64px; line-height: 1; color: #9b30ff; font-weight: 900;
@@ -231,8 +230,6 @@ legend { font-weight: bold; padding: 0 4px; }
   animation: menace 1.1s ease-in-out infinite; animation-delay: var(--d, 0s); display: inline-block;
 }
 .menace-deco span:nth-child(even) { margin-top: 26px; }
-.feature-table td:first-child { white-space: nowrap; font-family: var(--pixel); color: var(--purple-2); }
-.feature-table td:nth-child(2) { white-space: nowrap; font-weight: bold; }
 .news { list-style: square; padding-left: 22px; }
 .news .date { font-family: "Courier New", monospace; color: var(--navy); font-weight: bold; margin-right: 6px; }
 .news .notice { margin-bottom: 4px; }
@@ -467,7 +464,6 @@ body:not(.has-dataset) .has-data { display: none; }
   .sidebar .badges, .sidebar .guestbook { display: none; }
   .nav-list { display: flex; flex-wrap: wrap; gap: 4px; }
   .nav-list li { margin: 0; }
-  .hero-grid { grid-template-columns: 1fr; }
   .menace-deco { display: none; }
   .mode-pick { grid-template-columns: 1fr; }
   .r-plots { grid-template-columns: 1fr; }
@@ -551,3 +547,16 @@ body:not(.has-dataset) .has-data { display: none; }
 @media (max-width: 900px) {
   .fpc-panels { grid-template-columns: minmax(0, 1fr); } .fpc-banner { width: 100%; }
   }
+
+/* ---------- 耶誕裝飾 ---------- */
+.xmas .win-body { text-align: center; background: linear-gradient(#0b1040, #2a1160); color: #fff; }
+.xmas .win-body p { margin: 6px 0 0; font-weight: bold; color: #ffd800; }
+.xmas .win-body .tiny { color: #fff; font-weight: normal; }
+.xmas-tree { display: block; width: 100%; padding: 4px 0; border: 0; background: none; cursor: pointer; }
+.xmas-tree:focus-visible { outline: 2px dotted #ffd800; }
+.xmas-tree svg { display: block; width: 126px; max-width: 80%; margin: 0 auto; }
+.xmas-tree .lamp { animation: xmas-lamp 1.5s steps(1) infinite; }
+.xmas-tree .l1 { animation-delay: -.5s; } .xmas-tree .l2 { animation-delay: -1s; }
+@keyframes xmas-lamp { 0%, 100% { opacity: 1; } 33% { opacity: .25; } 66% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .xmas-tree .lamp { animation: none; } }
+canvas.fireworks { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 900; pointer-events: none; image-rendering: pixelated; }
