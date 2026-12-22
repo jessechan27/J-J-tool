@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<!-- file-redirect --><script>if (location.protocol === "file:") location.replace("../index.html" + location.hash);</script><!-- /file-redirect -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丁—丁 Dr. J 研究所</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="css/retro.css?v=29">
+</head>
+<body>
+
+<!-- ============ 頂部 MASTHEAD ============ -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <a href="#home" class="logo-link" data-nav="home"><img src="img/logo.svg" alt="丁—丁 BIOSTAT LAB Dr. J 研究所" class="logo"></a>
+    <div class="masthead-side">
+      <div class="counter-box">
+        <div class="counter-label">您是本站第</div>
+        <div class="counter" id="visitCounter">0000000</div>
+        <div class="counter-label">位訪客</div>
+      </div>
+      <div class="ds-status win small" id="dsStatus">
+        <div class="win-title"><span>目前資料.dat</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+        <div class="win-body">
+          <div id="dsStatusText">尚未載入資料</div>
+          <div class="version-toggle" id="versionToggle" hidden>
+            <label><input type="radio" name="dsver" value="raw" checked> 原始資料</label>
+            <label><input type="radio" name="dsver" value="clean" disabled> 清理後 Clean</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee"><div class="marquee-track">
+    <span>★☆★ 歡迎光臨 丁—丁 Dr. J 研究所 ★☆★ 📢【重要】下禮拜四不用實體上課，改成線上考試，考試連結最晚於下星期四前公佈 ★☆★</span>
+    <span class="mq-recruit">🎓【人才招募】Dr. JAMES實驗室碩班生招募中，意者請洽Dr. James本人</span>
+    <span>有母數 ‧ 無母數 ‧ Kaplan-Meier ‧ Cox 迴歸 ‧ ROC ‧ 相關分析 ‧ 缺失值自動清理 ★ 本站最佳瀏覽解析度 800×600 ★ ゴゴゴゴゴ… 你的 p 值正在逼近 ★☆★</span>
+  </div></div>
+</header>
+
+<div class="layout">
+  <!-- ============ 左側導覽 NAV ============ -->
+  <nav class="sidebar">
+    <div class="win">
+      <div class="win-title"><span>導覽.exe</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="win-body">
+        <ul class="nav-list">
+          <li><a href="#home" data-nav="home" class="active"><b>◆</b> 首頁 HOME</a></li>
+          <li><a href="#upload" data-nav="upload"><b>第1部</b> 上傳資料</a></li>
+          <li><a href="#quality" data-nav="quality"><b>第2部</b> 資料健檢</a></li>
+          <li><a href="#clean" data-nav="clean"><b>第3部</b> 缺失值清理</a></li>
+          <li><a href="#cut" data-nav="cut"><b>✂</b> 變數分群 <span class="new blink">NEW!</span></a></li>
+          <li><a href="#analysis" data-nav="analysis"><b>第4部</b> 統計分析</a></li>
+          <li><a href="#viewer" data-nav="viewer"><b>第5部</b> 資料檢視</a></li>
+          <li><a href="#results" data-nav="results"><b>第6部</b> 結果簿 <span class="pill" id="resultCount">0</span></a></li>
+          <li class="nav-submit"><a href="#submit" data-nav="submit"><b>📤</b> 期末考試上傳區</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="win recruit">
+      <div class="win-title"><span>人才招募廣告</span></div>
+      <div class="win-body">
+        <p class="recruit-text"><span class="new blink">HIRING!</span><br><b>Dr. JAMES實驗室</b>碩班生招募中，意者請洽<b>Dr. James本人</b></p>
+      </div>
+    </div>
+
+    <div class="win guestbook">
+      <div class="win-title"><span>站長的話</span></div>
+      <div class="win-body">
+        <p><b>下禮拜四不用實體上課</b>，改成<b>線上考試</b>，考試連結最晚於下星期四前公佈。</p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ 主內容 MAIN ============ -->
+  <main id="main">
+
+    <!-- ===== 首頁 ===== -->
+    <section class="page active" id="page-home">
+      <!-- ===== 期末作業：Biostat Final Push Challenge ===== -->
+      <div class="win fpc" id="finalPush">
+        <div class="win-title"><span>BIOSTAT FINAL PUSH CHALLENGE ─ 期末作業</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+        <div class="fpc-body">
+          <div class="fpc-panels">
+            <section class="fpc-panel p1">
+              <h3><span class="no">①</span> 任務 MISSION</h3>
+              <p class="fpc-dl"><a class="btn btn-go" href="files/Patient.xls" download="Patient.xls">💾 下載 Patient（Excel 檔）</a></p>
+              <p class="fpc-rec"><b>● REC　接下來的步驟皆要使用螢幕錄影記錄下來</b><br>Windows 螢幕錄影快速鍵為 <kbd>Win</kbd>＋<kbd>Shift</kbd>＋<kbd>R</kbd>，或使用螢幕錄影軟體。</p>
+              <ol>
+                <li>將檔案匯入自己手刻的生統分析工具。</li>
+                <li>完成以下任務：
+                  <ol type="A">
+                    <li>利用自己的生統分析工具進行 MSLN 欄位缺失值刪除，得到清理乾淨的樣本數。<b>（任務一）</b></li>
+                    <li>將資料中的 MSLN 欄位（此為 mRNA 表現量）利用中位數進行分群。</li>
+                    <li>以此分群進行：
+                      <ul>
+                        <li>Kaplan-Meier overall survival plot 分析，得到 log-rank p 值及 survival plot。<b>（任務二）</b></li>
+                        <li>Univariate Cox regression analysis：MSLN 高表現組相對於低表現組（低表現組為參考組），得到 HR 值、95% 信賴區間、p 值以及 forest plot 森林圖。<b>（任務三）</b></li>
+                      </ul>
+                    </li>
+                  </ol>
+                </li>
+              </ol>
+            </section>
+            <section class="fpc-panel p2">
+              <h3><span class="no">②</span> 繳交 SUBMIT</h3>
+              <dl>
+                <dt>期限</dt><dd id="fpcDeadline" data-deadline="2026-12-24T17:00+08:00"><!-- 填入截止時間（例如 2027-01-08T23:59）就會顯示日期並自動倒數 --><span class="dl-date">待公布</span><span class="dl-left"></span></dd>
+                <dt>方式</dt><dd>將操作軟體分析的錄影檔上傳至 YouTube，取得影音連結後，將連結上傳至本網站之期末考試上傳區（Google 表單），並將各個任務得到的數值填入表單中</dd>
+              </dl>
+              <p class="fpc-go"><a class="btn btn-go" href="#submit" data-nav="submit">📤 期末考試上傳區</a></p>
+            </section>
+          </div>
+          <img class="fpc-banner" src="img/final_challenge.jpg?v=4" width="1670" height="942" alt="期末最終挑戰！！手刻生統分析工具＋實測功能 ── Dr. J 與替身">
+        </div>
+      </div>
+
+      <div class="win hero">
+        <div class="win-title"><span>welcome.htm</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+        <div class="win-body">
+          <div class="hero-grid">
+            <div>
+              <h1 class="jojo-title">歡迎光臨 <span class="big">丁—丁 Dr. J 研究所</span></h1>
+              <p class="lead">上傳你的研究資料，從<b>資料完整性健檢</b>、<b>缺失值自動清理</b>，一路到<b>有母數 / 無母數檢定、存活分析、Cox 迴歸、ROC、相關與迴歸</b>，全部在一個網頁完成。</p>
+              <div class="btn-row">
+                <button class="btn btn-go" data-goto="upload">▶ 開始上傳資料</button>
+                <button class="btn" id="btnSampleHome">載入範例臨床資料</button>
+              </div>
+            </div>
+            <div class="menace-deco" aria-hidden="true">
+              <span style="--d:0s">ゴ</span><span style="--d:.15s">ゴ</span><span style="--d:.3s">ゴ</span><span style="--d:.45s">ゴ</span>
+            </div>
+          </div>
+          <hr class="rainbow">
+          <h2 class="sec-title">☆ 本站功能一覽 ☆</h2>
+          <table class="grid feature-table">
+            <thead><tr><th>部</th><th>功能</th><th>內容</th></tr></thead>
+            <tbody>
+              <tr><td>第1部</td><td>上傳資料</td><td>CSV ‧ TSV ‧ TXT ‧ Excel (xlsx/xls) ‧ JSON，自動偵測編碼（UTF-8 / Big5）與分隔符號</td></tr>
+              <tr><td>第2部</td><td>資料健檢</td><td>完整率、缺失型態矩陣、缺失組合、Little's MCAR 檢定、缺失機制提示、離群值、重複列、<b>資料能力值 A–E 雷達圖</b></td></tr>
+              <tr><td>第3部</td><td>缺失值清理</td><td>自動模式：缺失代碼辨識（NA / ? / -999…）、去重複、高缺失欄列剔除、中位數 / 眾數 / MICE 鏈式方程插補，產出 Clean Data；自訂模式：勾選欄位，有缺失就刪除該列</td></tr>
+              <tr><td>第4部</td><td>統計分析</td><td>描述統計、Table 1、常態檢定、t 檢定、ANOVA（單/雙因子、重複量數、ANCOVA）、Mann-Whitney、Wilcoxon、Kruskal-Wallis、Friedman、卡方 / Fisher、McNemar、相關、線性 / 邏輯斯 / Poisson / 混合模型、Kaplan-Meier、Cox、ROC、診斷檢定、Kappa、ICC、Bland-Altman、樣本數計算；<b>連續變數切分</b>（中位數 / 平均 / 三分位 / 四分位 / 自訂 / 最佳切點：最大選擇 log-rank 與 ROC Youden，附校正後 p）→ 新增分組變數供 KM、Cox 等使用；<b>圖表調整</b>（每張圖的正下方直接改標題、字體、顏色、尺寸，可換成小提琴圖、長條圖等 seaborn 圖形，輸出 PNG / SVG / PDF / TIFF，上限 600 dpi）；<b>只畫圖</b>：seaborn 原生圖形 29 種</td></tr>
+              <tr><td>第5部</td><td>資料檢視</td><td>原始資料 vs 清理後資料逐列瀏覽，缺失格標紅</td></tr>
+              <tr><td>第6部</td><td>結果簿</td><td>所有分析結果與圖表集中保存，可一鍵匯出 HTML 報告</td></tr>
+            </tbody>
+          </table>
+          <h2 class="sec-title">☆ 最新消息 ☆</h2>
+          <ul class="news">
+            <li class="notice"><span class="date">2026.12.17</span> <span class="tag">停課</span> <b>12/24（四）不用實體上課</b></li>
+            <li class="notice"><span class="date">2026.12.17</span> <span class="tag">考試</span> <b>12/24（四）改成線上考試</b>，考試連結最晚於 12/24（四）前公佈</li>
+            <li><span class="date">2026.12.18</span> 圖表工作室併入第4部統計分析：分析完直接在圖的下方調整樣式 <span class="new blink">NEW!</span></li>
+            <li><span class="date">2026.12.10</span> 新增「✂ 連續變數切分」：中位數 / 最佳切點分組，一鍵畫 KM 曲線，自動附校正後 p 值 <span class="new blink">NEW!</span></li>
+            <li><span class="date">2026.12.10</span> 新增 seaborn 全系列圖形 29 種，論文等級 300 dpi 輸出（已併入第4部）</li>
+            <li><span class="date">2026.12.10</span> 丁—丁 Dr. J 研究所 正式開站！</li>
+            <li><span class="date">2026.12.10</span> 新增 Kaplan-Meier 存活曲線（含 Number at risk）與 Cox 比例風險迴歸</li>
+            <li><span class="date">2026.12.10</span> 新增 ROC 曲線 DeLong 檢定與 Youden 最佳切點</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 期末考試上傳區：data-form 填 Google 表單網址，留空會顯示「尚未開通」 ===== -->
+    <section class="page" id="page-submit" data-form="https://docs.google.com/forms/d/e/1FAIpQLSeAdWnyGbgS-7EkNen-QbYECRp1W8S59hSUJJ3n4T5XgkmaHA/viewform">
+      <h1 class="part-title"><small>📤</small> 期末考試上傳區 <span class="sfx">ドドド</span></h1>
+      <div class="win">
+        <div class="win-title"><span>submit.exe ─ 繳交 YouTube 連結</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+        <div class="win-body">
+          <div class="memo">請先將錄影檔上傳至 YouTube，再到 Google 表單填寫資料並貼上影片連結。影片請設為「公開」或「不公開」（知道連結的人可觀看），不要設為「私人」。</div>
+          <div class="btn-row" id="submitOut"><b>⚠ 上傳區尚未開通，請等老師公布。</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 第1部 上傳 ===== -->
+    <section class="page" id="page-upload">
+      <h1 class="part-title"><small>第1部</small> 上傳資料 <span class="sfx">ドドド</span></h1>
+      <div class="win">
+        <div class="win-title"><span>upload.exe</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+        <div class="win-body">
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.xlsx,.xls,.json" hidden>
+            <div class="drop-icon">📂</div>
+            <div class="drop-main">把資料檔拖曳到這裡，或 <u>點此選擇檔案</u></div>
+            <div class="drop-sub">支援 CSV ‧ TSV ‧ TXT ‧ XLSX ‧ XLS ‧ JSON｜第一列須為欄位名稱｜每列一位受試者</div>
+          </label>
+          <div class="r-warn" id="pickerBlocked" hidden>
+            <p><b>⚠ 這個分頁打不開選檔視窗。</b>通常是因為它正被自動化工具（例如 Claude）控制，檔案本身和網站都沒有問題。</p>
+            <div class="btn-row"><button type="button" class="btn btn-go" id="btnOpenNormal">▶ 在一般分頁開啟本站</button></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="btnSample">載入範例臨床資料 (demo_clinical.csv)</button>
+          </div>
+          <div class="memo">
+            <b>小撇步：</b>缺失值可以留白，或寫成 <code>NA</code>、<code>N/A</code>、<code>.</code>、<code>?</code>、<code>-999</code> 等，本站會自動辨識。存活分析請準備「追蹤時間」與「事件(0/1)」兩欄。
+          </div>
+        </div>
+      </div>
+      <div id="uploadResult"></div>
+    </section>
+
+    <!-- ===== 第2部 健檢 ===== -->
+    <section class="page" id="page-quality">
+      <h1 class="part-title"><small>第2部</small> 資料健檢 <span class="sfx">ゴゴゴ</span></h1>
+      <div class="needs-data">請先到 <a href="#upload" data-nav="upload">第1部</a> 上傳資料。</div>
+      <div id="qualityOut"></div>
+    </section>
+
+    <!-- ===== 第3部 清理 ===== -->
+    <section class="page" id="page-clean">
+      <h1 class="part-title"><small>第3部</small> 缺失值清理 <span class="sfx">ドドド</span></h1>
+      <div class="needs-data">請先到 <a href="#upload" data-nav="upload">第1部</a> 上傳資料。</div>
+      <div class="win has-data">
+        <div class="win-title"><span>cleaner.exe ─ 清理設定</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+        <div class="win-body">
+          <div class="mode-pick">
+            <label class="mode-card"><input type="radio" name="cleanmode" value="auto" checked>
+              <span><b>★ 自動模式（推薦）</b><br>本站依缺失比例與資料型態自動選擇處理方式：缺失代碼轉換 → 去重複 → 剔除高缺失欄/列 → 結果變數缺失剔除 → 少量缺失以中位數/眾數、較多缺失以 MICE 鏈式方程插補。</span></label>
+            <label class="mode-card"><input type="radio" name="cleanmode" value="custom">
+              <span><b>自訂模式</b><br>只勾選要去除缺失值的欄位：勾選的欄位有缺失，該列就刪除；其他欄位不處理。</span></label>
+          </div>
+          <fieldset class="custom-opts" id="customOpts" hidden>
+            <legend>選擇要去除缺失值的欄位</legend>
+            <div class="tiny">勾選的欄位只要有缺失，該列（該受試者）就刪除。沒勾的欄位不刪、不插補，缺失值原樣保留。-999 等缺失代碼也算缺失。</div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" id="btnDropAll">全選</button>
+              <button type="button" class="btn btn-sm" id="btnDropNone">全部取消</button>
+            </div>
+            <div class="check-list" id="dropList"></div>
+          </fieldset>
+          <div id="autoOpts">
+          <div class="protect-box">
+            <div class="protect-head"><b>缺失就刪除整列的欄位（保護欄位）</b>：勾選的欄位不插補，只要它有缺失，該列（該受試者）就直接刪除。適合存活時間、事件、主要結果等結果變數。<span class="tiny">（已自動勾選疑似結果變數）</span></div>
+            <div class="check-list" id="protectList"></div>
+          </div>
+          <div class="protect-box">
+            <div class="protect-head"><b>跳過的欄位（缺失值不處理）</b>：勾選的欄位不刪欄、不因它們刪列、不插補，缺失值原樣保留。適合本來就該空白的欄位，例如備註、死亡日期（存活者沒有）、復發時間（未復發者沒有）。<span class="tiny">（只列出有缺失的欄位；-999 等缺失代碼仍會轉成缺失）</span></div>
+            <div class="check-list" id="skipList"></div>
+          </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-go" id="btnClean">▶ 執行清理 ドドドド！</button>
+          </div>
+        </div>
+      </div>
+      <div id="cleanOut"></div>
+    </section>
+
+    <!-- ===== 變數分群 ===== -->
+    <section class="page" id="page-cut">
+      <h1 class="part-title"><small>✂</small> 變數分群 <span class="sfx">ドドド</span></h1>
+      <div class="needs-data">請先到 <a href="#upload" data-nav="upload">第1部</a> 上傳資料。</div>
+      <div class="win has-data">
+        <div class="win-title"><span>cutter.exe ─ 把尺度變數分成高低組</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+        <div class="win-body">
+          <p>把年齡、生物標記等尺度（連續）變數切成「低 / 高」兩組，存成新的類別變數，之後可用於有母數、無母數、KM、Cox、卡方等分析。原欄位不會改變。</p>
+          <fieldset class="custom-opts"><legend>① 選擇要分群的尺度變數（可複選）</legend>
+            <div class="check-list" id="cutVars"></div></fieldset>
+          <fieldset class="custom-opts"><legend>② 切分方式</legend>
+            <div class="method-form" id="cutForm">
+              <label class="field"><span class="f-label">切分值</span><select id="cutMethod">
+                <option value="median">中位數</option><option value="mean">平均值</option>
+                <option value="opt_surv">最佳切分值：依存活（最大選擇 log-rank）</option>
+                <option value="opt_binary">最佳切分值：依二元結果（ROC Youden）</option></select></label>
+              <label class="field" data-cut-for="opt_surv"><span class="f-label">追蹤時間</span><select id="cutTime"></select></label>
+              <label class="field" data-cut-for="opt_surv"><span class="f-label">事件狀態</span><select id="cutEvent"></select></label>
+              <label class="field" data-cut-for="opt_surv"><span class="f-label">哪個值代表「事件發生」</span><select id="cutEventLevel"></select></label>
+              <label class="field" data-cut-for="opt_binary"><span class="f-label">二元結果</span><select id="cutOutcome"></select></label>
+              <label class="field" data-cut-for="opt_binary"><span class="f-label">哪個值代表「陽性」</span><select id="cutOutcomeLevel"></select></label>
+              <label class="field"><span class="f-label">組別標籤</span><select id="cutLabels"><option value="zh">低 (≤ c) / 高 (&gt; c)</option><option value="en">Low (≤ c) / High (&gt; c)</option></select></label>
+            </div>
+            <div class="memo" data-cut-for="opt_surv opt_binary"><b>注意：</b>最佳切分值是從這份資料挑出來的，直接拿來檢定的 p 值會偏小。本站會附上校正後 p 值，報告時請寫校正後的 p。</div>
+          </fieldset>
+          <div class="btn-row"><span class="tiny">切分值依據：<b id="cutVersion">原始資料</b></span>
+            <button class="btn btn-go" id="btnCut" type="button">✂ 建立分群變數</button></div>
+          <div class="tiny">需要三分位、四分位或自訂切點，請到 <a href="#" id="cutMore">第4部「⑨ 變數切分」</a>。</div>
+          <div id="cutList"></div>
+        </div>
+      </div>
+      <div id="cutOut"></div>
+    </section>
+
+    <!-- ===== 第4部 分析 ===== -->
+    <section class="page" id="page-analysis">
+      <h1 class="part-title"><small>第4部</small> 統計分析 <span class="sfx">ゴゴゴ</span></h1>
+      <div class="analysis-grid">
+        <div class="win method-win">
+          <div class="win-title"><span>方法總覽</span></div>
+          <div class="tree-switch"><button type="button" data-tree="method" class="on">📈 做分析</button><button type="button" data-tree="chart">🖼 只畫圖</button></div>
+          <div class="win-body method-tree"><div id="methodTree"><div class="tiny">載入中…</div></div><div id="chartTree" hidden></div></div>
+        </div>
+        <div class="analysis-main">
+          <div class="win">
+            <div class="win-title"><span id="formTitle">← 請先從左邊選擇分析方法</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+            <div class="win-body">
+              <div id="methodDesc" class="method-desc"></div>
+              <div class="needs-data-inline" id="formNeedsData" hidden>⚠ 這個方法需要先上傳資料。</div>
+              <form id="methodForm" class="method-form" autocomplete="off"></form>
+              <div class="btn-row" id="runRow" hidden>
+                <span class="tiny">分析資料：<b id="runVersion">原始資料</b></span>
+                <button class="btn" id="btnExample" type="button" hidden>🎲 填入範例參數</button>
+                <button class="btn btn-go" id="btnRun" type="button">▶ 執行分析！</button>
+              </div>
+            </div>
+          </div>
+          <div id="analysisOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 第5部 檢視 ===== -->
+    <section class="page" id="page-viewer">
+      <h1 class="part-title"><small>第5部</small> 資料檢視</h1>
+      <div class="needs-data">請先到 <a href="#upload" data-nav="upload">第1部</a> 上傳資料。</div>
+      <div class="win has-data">
+        <div class="win-title"><span>viewer.exe</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+        <div class="win-body">
+          <div class="btn-row">
+            <select id="viewVersion"><option value="raw">原始資料</option><option value="clean">清理後資料</option></select>
+            <button class="btn" id="viewPrev">◀ 上一頁</button>
+            <span id="viewPageInfo" class="tiny"></span>
+            <button class="btn" id="viewNext">下一頁 ▶</button>
+            <button class="btn" id="viewDownload">💾 下載 CSV</button>
+          </div>
+          <div class="table-scroll sunken" id="viewTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 第6部 結果簿 ===== -->
+    <section class="page" id="page-results">
+      <h1 class="part-title"><small>第6部</small> 結果簿</h1>
+      <div class="btn-row">
+        <button class="btn btn-go" id="btnExport">💾 匯出 HTML 報告</button>
+        <button class="btn" id="btnClearResults">清空結果簿</button>
+      </div>
+      <div id="resultsOut"><div class="memo">還沒有任何分析結果。到 <a href="#analysis" data-nav="analysis">第4部</a> 執行分析後，結果會自動收進這裡。</div></div>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <hr class="rainbow">
+  <p>© 1999–2026 丁—丁 Dr. J 研究所 ‧ 本機版 ‧ 所有運算於本機執行</p>
+  <p class="tiny">本站最佳瀏覽：Netscape Navigator 4.0 / IE 5.0 ‧ 800×600 ‧ 全彩 ‧ <span class="blink">●</span> 統計結果僅供研究參考，臨床決策請諮詢專業統計人員</p>
+</footer>
+
+<!-- ゴゴゴ 載入動畫 -->
+<div class="menacing-overlay" id="menacing" hidden>
+  <div class="menacing-inner">
+    <div class="menace-row"><span>ゴ</span><span>ゴ</span><span>ゴ</span><span>ゴ</span></div>
+    <div class="menace-text" id="menacingText">分析中…</div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="vendor/plotly.min.js"></script>
+<script src="js/app.js?v=23"></script>
+</body>
+</html>

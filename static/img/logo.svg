@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 270" role="img" aria-label="丁—丁 BIOSTAT LAB">
+<defs>
+  <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fffbe0"/><stop offset=".46" stop-color="#ffe14d"/>
+    <stop offset=".5" stop-color="#ff8a00"/><stop offset="1" stop-color="#ff2d95"/>
+  </linearGradient>
+  <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#00e5d4"/><stop offset=".5" stop-color="#b8fcff"/><stop offset="1" stop-color="#00e5d4"/>
+  </linearGradient>
+  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <circle cx="3.5" cy="3.5" r="1.4" fill="#7a00a8"/>
+  </pattern>
+  <g id="word">
+    <path transform="translate(60 22) scale(1.9)" d="M6 10 H94 V30 H59 V82 L51 94 L28 87 L31 76 L41 78 V30 H6 Z"/>
+    <rect transform="translate(270 22) scale(1.9)" x="4" y="42" width="88" height="17"/>
+    <path transform="translate(470 22) scale(1.9)" d="M6 10 H94 V30 H59 V82 L51 94 L28 87 L31 76 L41 78 V30 H6 Z"/>
+  </g>
+  <path id="go" d="M15 18 H86 V90 H15 V77 H72 V31 H15 Z M80 0 L88 -2 L95 13 L87 15 Z M93 -3 L101 -5 L108 10 L100 12 Z"/>
+</defs>
+<polygon points="534.1,135.5 476.5,146.9 522.2,183.8 463.6,178.5 497.0,226.8 442.4,205.2 460.8,261.0 414.5,224.9 416.4,283.6 382.1,235.9 367.5,292.8 348.0,237.4 317.9,287.9 314.9,229.2 271.8,269.1 285.4,212.0 232.8,238.2 261.9,187.1 204.1,197.4 246.4,156.7 188.0,150.3 240.1,123.1 185.9,100.5 243.5,89.1 197.8,52.2 256.4,57.5 223.0,9.2 277.6,30.8 259.2,-25.0 305.5,11.1 303.6,-47.6 337.9,0.1 352.5,-56.8 372.0,-1.4 402.1,-51.9 405.1,6.8 448.2,-33.1 434.6,24.0 487.2,-2.2 458.1,48.9 515.9,38.6 473.6,79.3 532.0,85.7 479.9,112.9" fill="#ff2d95" stroke="#000" stroke-width="4"/>
+<polygon points="505.3,155.1 457.0,158.2 489.0,194.6 441.8,183.9 462.2,227.8 419.9,204.3 427.1,252.1 393.1,217.6 386.6,265.6 363.7,222.9 344.0,267.1 334.0,219.7 302.6,256.6 306.4,208.3 265.9,234.8 283.1,189.5 236.8,203.5 266.1,165.0 217.7,165.4 256.7,136.6 210.1,123.3 255.6,106.8 214.7,80.9 263.0,77.8 231.0,41.4 278.2,52.1 257.8,8.2 300.1,31.7 292.9,-16.1 326.9,18.4 333.4,-29.6 356.3,13.1 376.0,-31.1 386.0,16.3 417.4,-20.6 413.6,27.7 454.1,1.2 436.9,46.5 483.2,32.5 453.9,71.0 502.3,70.6 463.3,99.4 509.9,112.7 464.4,129.2" fill="url(#dots)" opacity=".55"/>
+<g transform="translate(26 0) skewX(-9)">
+  <use xlink:href="#word" href="#word" transform="translate(2 2)" fill="#24003d"/><use xlink:href="#word" href="#word" transform="translate(4 4)" fill="#24003d"/><use xlink:href="#word" href="#word" transform="translate(6 6)" fill="#24003d"/><use xlink:href="#word" href="#word" transform="translate(8 8)" fill="#24003d"/><use xlink:href="#word" href="#word" transform="translate(10 10)" fill="#24003d"/><use xlink:href="#word" href="#word" transform="translate(12 12)" fill="#24003d"/><use xlink:href="#word" href="#word" transform="translate(14 14)" fill="#24003d"/>
+  <use xlink:href="#word" href="#word" transform="translate(14 14)" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+  <use xlink:href="#word" href="#word" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+  <use xlink:href="#word" href="#word" fill="url(#chrome)"/>
+  <use xlink:href="#word" href="#word" fill="url(#dots)" opacity=".22"/>
+  <use xlink:href="#word" href="#word" fill="none" stroke="#fff" stroke-width=".9" opacity=".85" transform="translate(-2 -2)"/>
+</g>
+<g transform="translate(628 18) rotate(12) scale(0.62)"><use xlink:href="#go" href="#go" fill="#000" transform="translate(6 6)"/><use xlink:href="#go" href="#go" fill="#8a2be2" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/></g>
+<g transform="translate(16 150) rotate(-14) scale(0.5)"><use xlink:href="#go" href="#go" fill="#000" transform="translate(6 6)"/><use xlink:href="#go" href="#go" fill="#8a2be2" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/></g>
+<g transform="translate(40 198) skewX(-14)">
+  <rect x="6" y="6" width="560" height="50" fill="#000"/>
+  <rect x="0" y="0" width="560" height="50" fill="url(#ribbon)" stroke="#000" stroke-width="4"/>
+  <text x="280" y="35" text-anchor="middle" font-family="Arial Black, Impact, Microsoft JhengHei, sans-serif" font-weight="900" font-size="26" letter-spacing="3" fill="#24003d">BIOSTAT LAB ★ Dr. J 研究所</text>
+</g>
+<path d="M48 24 L52.0 36.0 L64 40 L52.0 44.0 L48 56 L44.0 44.0 L32 40 L44.0 36.0 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M700 192 L703.25 201.75 L713 205 L703.25 208.25 L700 218 L696.75 208.25 L687 205 L696.75 201.75 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M612 141 L614.25 147.75 L621 150 L614.25 152.25 L612 159 L609.75 152.25 L603 150 L609.75 147.75 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M250 6 L252.0 12.0 L258 14 L252.0 16.0 L250 22 L248.0 16.0 L242 14 L248.0 12.0 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+</svg>

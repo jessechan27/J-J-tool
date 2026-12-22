@@ -1,0 +1,5 @@
+# 學生個資，不可上傳
+student list*.xlsx
+submissions/
+__pycache__/
+*.pyc
