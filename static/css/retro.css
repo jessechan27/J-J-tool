@@ -555,12 +555,10 @@ body:not(.has-dataset) .has-data { display: none; }
 .xmas .win-body .tiny { color: #d11a2a; font-weight: bold; }
 .xmas-red { color: #d11a2a; font-size: 1.35em; }
 .xmas-forest { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: end; margin-top: 18px; }
-.xmas-forest .xmas-tree:nth-child(even) svg { width: 70%; }
+.xmas-forest .xmas-tree:nth-child(even) canvas { width: 70%; }
 .xmas-tree { display: block; width: 100%; padding: 4px 0; border: 0; background: none; cursor: pointer; }
 .xmas-tree:focus-visible { outline: 2px dotted #ffd800; }
-.xmas-tree svg { display: block; width: 252px; max-width: 100%; height: auto; margin: 0 auto; }
-.xmas-tree .lamp { animation: xmas-lamp 1.5s steps(1) infinite; }
-.xmas-tree .l1 { animation-delay: -.5s; } .xmas-tree .l2 { animation-delay: -1s; }
-@keyframes xmas-lamp { 0%, 100% { opacity: 1; } 33% { opacity: .25; } 66% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .xmas-tree .lamp { animation: none; } }
-canvas.fireworks { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 900; pointer-events: none; image-rendering: pixelated; }
+.xmas-tree canvas { image-rendering: pixelated; display: block; width: 252px; max-width: 100%; height: auto; margin: 0 auto; }
+canvas.fireworks { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .6s; }
+.masthead-inner, .marquee, .layout { position: relative; z-index: 2; }   /* 內容都在煙火前面 */
+canvas.fireworks.on { opacity: 1; }
