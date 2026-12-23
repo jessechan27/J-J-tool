@@ -877,6 +877,7 @@ function go(page) {
   if (location.hash !== "#" + page) history.replaceState(null, "", "#" + page);
   if (page === "viewer" && S.ds) loadViewer();
   if (page === "quality" && S.ds) loadQuality();
+  if (page === "mood") loadMood();
   $$(".page.active [data-figtools]").forEach((b) => b._refresh && b._refresh());   // 另一頁可能改過同一張圖
   // 讓 Plotly 在切頁後重新計算尺寸
   setTimeout(() => $$(".page.active .js-plotly-plot").forEach((p) => window.Plotly && Plotly.Plots.resize(p)), 30);
@@ -898,6 +899,42 @@ window.addEventListener("hashchange", () => go(location.hash.slice(1) || "home")
   const home = $(".fpc-go a");   // 首頁「② 繳交」的按鈕直接開表單
   home.href = url; home.target = "_blank"; home.rel = "noopener"; delete home.dataset.nav;
 })();
+
+// 心情留言區：index.html 的 #page-mood 填 data-api 就會開通；後端程式在 tools/guestbook.gs
+async function moodRequest(opts) {
+  const r = await fetch($("#page-mood").dataset.api.trim(), opts);
+  const d = await r.json();
+  if (!d.ok) throw new Error(d.error || "留言區暫時無法使用");
+  $("#moodStatus").textContent = d.messages.length ? `共 ${d.messages.length} 則留言` : "還沒有人留言，來當第一個吧！";
+  $("#moodList").innerHTML = d.messages.map((m) => {
+    const t = new Date(m.time);
+    return `<article class="mood-msg"><div class="mood-head"><span class="mood-face">${esc(m.mood)}</span> <b>${esc(m.name)}</b>` +
+      `<span class="tiny">${isNaN(t) ? "" : esc(t.toLocaleString("zh-TW", { dateStyle: "medium", timeStyle: "short" }))}</span></div><p>${esc(m.text)}</p></article>`;
+  }).join("");
+}
+async function loadMood() {
+  if (!$("#page-mood").dataset.api.trim()) return;
+  $("#moodClosed").hidden = true;
+  $("#moodForm").hidden = $("#moodBoard").hidden = false;
+  $("#moodStatus").textContent = "留言載入中…";
+  try { await moodRequest(); } catch (e) { $("#moodStatus").textContent = "⚠ 留言載入失敗，請檢查網路後按「重新整理」。"; }
+}
+$("#moodReload").addEventListener("click", loadMood);
+$("#moodForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, btn = $("button[type=submit]", f), d = new FormData(f);
+  const text = d.get("text").trim();
+  if (!text) { toast("請先寫下留言", true); return; }
+  btn.disabled = true; btn.textContent = "送出中…";
+  try {
+    // 字串 body 會以 text/plain 送出，Apps Script 不支援 JSON 的 CORS 預檢
+    await moodRequest({ method: "POST", body: JSON.stringify({ name: d.get("name"), mood: d.get("mood"), text }) });
+    f.elements.text.value = "";
+    toast("留言已送出，謝謝你！");
+  } catch (err) {
+    toast("無法確認留言是否送出，請先按「重新整理」看看，沒有出現再送一次。", true);
+  } finally { btn.disabled = false; btn.textContent = "💬 送出留言"; }
+});
 
 // 首頁期末作業倒數：index.html 的 #fpcDeadline 填 data-deadline（例如 2027-01-08T23:59）就會顯示日期並倒數
 (function finalPushCountdown() {

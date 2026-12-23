@@ -562,3 +562,15 @@ body:not(.has-dataset) .has-data { display: none; }
 canvas.fireworks { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .6s; }
 .masthead-inner, .marquee, .layout { position: relative; z-index: 2; }   /* 內容都在煙火前面 */
 canvas.fireworks.on { opacity: 1; }
+
+/* ---------- 心情留言區 ---------- */
+#moodForm textarea {
+  font: 14px/1.6 var(--body-font); padding: 6px; width: 100%; resize: vertical; background: #fff; color: #000;
+  border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark);
+}
+.mood-pick { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.mood-pick label { cursor: pointer; }
+.mood-msg { background: var(--memo); border: 1px solid #c8b400; padding: 8px 12px; margin: 0 0 10px; }
+.mood-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.mood-face { font-size: 20px; }
+.mood-msg p { margin: 4px 0 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }

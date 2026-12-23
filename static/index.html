@@ -8,7 +8,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Press+Start+2P&display=swap">
-<link rel="stylesheet" href="css/retro.css?v=35">
+<link rel="stylesheet" href="css/retro.css?v=36">
 </head>
 <body>
 
@@ -56,7 +56,8 @@
           <li><a href="#analysis" data-nav="analysis"><b>第4部</b> 統計分析</a></li>
           <li><a href="#viewer" data-nav="viewer"><b>第5部</b> 資料檢視</a></li>
           <li><a href="#results" data-nav="results"><b>第6部</b> 結果簿 <span class="pill" id="resultCount">0</span></a></li>
-          <li class="nav-submit"><a href="#submit" data-nav="submit"><b>📤</b> 期末考試上傳區</a></li>
+          <li class="nav-submit"><a href="#submit" data-nav="submit"><b>📤</b> 期末考試上傳區 <span class="new blink">NEW!</span></a></li>
+          <li><a href="#mood" data-nav="mood"><b>💬</b> 心情留言區</a></li>
         </ul>
       </div>
     </div>
@@ -159,6 +160,40 @@
         <div class="win-body">
           <div class="memo">請先將錄影檔上傳至 YouTube，再到 Google 表單填寫資料並貼上影片連結。影片請設為「公開」或「不公開」（知道連結的人可觀看），不要設為「私人」。</div>
           <div class="btn-row" id="submitOut"><b>⚠ 上傳區尚未開通，請等老師公布。</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 心情留言區：data-api 填 Apps Script 網頁應用程式網址（開通步驟見 tools/guestbook.gs），留空會顯示「尚未開通」 ===== -->
+    <section class="page" id="page-mood" data-api="">
+      <h1 class="part-title"><small>💬</small> 心情留言區 <span class="sfx">ワイワイ</span></h1>
+      <div class="win">
+        <div class="win-title"><span>mood.exe ─ 寫下這學期的心情</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
+        <div class="win-body">
+          <p>這學期的課上完了！學到什麼、哪裡卡關、想對老師或同學說的話，都可以寫在這裡。</p>
+          <div class="memo" id="moodClosed"><b>⚠ 留言區尚未開通，請等老師公布。</b></div>
+          <form id="moodForm" autocomplete="off" hidden>
+            <label class="field"><span class="f-label">暱稱（可不填，會顯示為「匿名同學」）</span><input type="text" name="name" maxlength="20"></label>
+            <fieldset class="custom-opts"><legend>現在的心情</legend>
+              <div class="mood-pick">
+                <label><input type="radio" name="mood" value="😆" checked> 😆 開心</label>
+                <label><input type="radio" name="mood" value="🥹"> 🥹 感動</label>
+                <label><input type="radio" name="mood" value="🤯"> 🤯 爆炸</label>
+                <label><input type="radio" name="mood" value="😴"> 😴 好累</label>
+                <label><input type="radio" name="mood" value="💪"> 💪 有收穫</label>
+                <label><input type="radio" name="mood" value="❤️"> ❤️ 感謝</label>
+              </div></fieldset>
+            <label class="field"><span class="f-label">留言（最多 500 字）</span><textarea name="text" rows="5" maxlength="500" required></textarea></label>
+            <div class="btn-row"><button class="btn btn-go" type="submit">💬 送出留言</button>
+              <span class="tiny">留言會公開顯示，請不要填寫學號、電話等個人資料。</span></div>
+          </form>
+        </div>
+      </div>
+      <div class="win" id="moodBoard" hidden>
+        <div class="win-title"><span>大家的留言</span></div>
+        <div class="win-body">
+          <div class="btn-row"><span id="moodStatus" role="status"></span><button type="button" class="btn btn-sm" id="moodReload">重新整理</button></div>
+          <div id="moodList"></div>
         </div>
       </div>
     </section>
@@ -346,7 +381,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script src="vendor/plotly.min.js"></script>
-<script src="js/app.js?v=24"></script>
+<script src="js/app.js?v=25"></script>
 <script src="js/xmas.js?v=7"></script>
 </body>
 </html>
