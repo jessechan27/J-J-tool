@@ -9,6 +9,8 @@
  * 4. 執行 python tools/build_single.py 重新打包。
  *
  * 管理：在試算表「隱藏」欄填任何字，該則留言就不會顯示在網站上；也可以直接刪除整列。
+ *
+ * @OnlyCurrentDoc
  */
 const SHEET = "留言";
 const HEAD = ["時間", "心情", "留言", "隱藏"];
@@ -32,7 +34,7 @@ function list_() {
   return sh.getRange(2, 1, last - 1, HEAD.length).getValues()
     .filter((r) => (r[1] !== "" || r[2] !== "") && r[3] === "")
     .slice(-SHOW)   // 由舊到新
-    .map((r) => ({ time: r[0] instanceof Date ? r[0].toISOString() : "", mood: String(r[1]), text: String(r[2]) }));
+    .map((r) => ({ time: isNaN(new Date(r[0])) ? "" : new Date(r[0]).toISOString(), mood: String(r[1]), text: String(r[2]) }));
 }
 
 function doGet() {
@@ -48,7 +50,7 @@ function doPost(e) {
     const mood = MOODS.indexOf(b.mood) >= 0 ? b.mood : "";
     if (!text && !mood) return json_({ ok: false, error: "請寫下留言或選一個圖案" });
     // 開頭加 ' 讓試算表一律當文字，避免 =、+ 開頭的內容被當成公式執行
-    sheet_().appendRow([new Date(), mood, "'" + text, ""]);
+    sheet_().appendRow([new Date(), mood, text ? "'" + text : "", ""]);
     SpreadsheetApp.flush();
     return json_({ ok: true, messages: list_() });
   } catch (err) {
