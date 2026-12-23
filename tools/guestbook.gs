@@ -12,7 +12,7 @@
  */
 const SHEET = "留言";
 const HEAD = ["時間", "心情", "留言", "隱藏"];
-const MOODS = ["😆", "🥹", "🤯", "😴", "💪", "❤️"];
+const MOODS = ["😆", "🥹", "🤯", "😴", "💪", "❤️", "⭐", "🎂", "😘", "🌹", "🎉"];
 const SHOW = 300;   // 網站最多顯示最新幾則
 
 function sheet_() {
@@ -30,7 +30,7 @@ function list_() {
   const sh = sheet_(), last = sh.getLastRow();
   if (last < 2) return [];
   return sh.getRange(2, 1, last - 1, HEAD.length).getValues()
-    .filter((r) => r[2] !== "" && r[3] === "")
+    .filter((r) => (r[1] !== "" || r[2] !== "") && r[3] === "")
     .slice(-SHOW)   // 由舊到新
     .map((r) => ({ time: r[0] instanceof Date ? r[0].toISOString() : "", mood: String(r[1]), text: String(r[2]) }));
 }
@@ -45,8 +45,8 @@ function doPost(e) {
     lock.waitLock(20000);
     const b = JSON.parse(e.postData.contents);
     const text = String(b.text || "").trim().slice(0, 500);
-    const mood = MOODS.indexOf(b.mood) >= 0 ? b.mood : MOODS[0];
-    if (!text) return json_({ ok: false, error: "請先寫下留言" });
+    const mood = MOODS.indexOf(b.mood) >= 0 ? b.mood : "";
+    if (!text && !mood) return json_({ ok: false, error: "請寫下留言或選一個圖案" });
     // 開頭加 ' 讓試算表一律當文字，避免 =、+ 開頭的內容被當成公式執行
     sheet_().appendRow([new Date(), mood, "'" + text, ""]);
     SpreadsheetApp.flush();

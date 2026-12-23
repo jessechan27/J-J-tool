@@ -921,13 +921,13 @@ async function loadMood() {
 }
 $("#moodForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const f = e.target, btn = $("button[type=submit]", f), text = f.elements.text.value.trim();
-  if (!text) { toast("請先寫下留言", true); return; }
+  const f = e.target, btn = $("button[type=submit]", f), text = f.elements.text.value.trim(), mood = f.elements.mood.value;
+  if (!text && !mood) { toast("請寫下留言或選一個圖案", true); return; }
   btn.disabled = true; btn.textContent = "送出中…";
   try {
     // 字串 body 會以 text/plain 送出，Apps Script 不支援 JSON 的 CORS 預檢
-    await moodRequest({ method: "POST", body: JSON.stringify({ mood: f.elements.mood.value, text }) });
-    f.elements.text.value = "";
+    await moodRequest({ method: "POST", body: JSON.stringify({ mood, text }) });
+    f.reset();
     const last = $("#moodList").lastElementChild;
     if (last) last.scrollIntoView({ block: "center" });
   } catch (err) {

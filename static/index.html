@@ -8,7 +8,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Press+Start+2P&display=swap">
-<link rel="stylesheet" href="css/retro.css?v=37">
+<link rel="stylesheet" href="css/retro.css?v=38">
 </head>
 <body>
 
@@ -173,14 +173,19 @@
           <div class="memo" id="moodClosed"><b>⚠ 留言區尚未開通，請等老師公布。</b></div>
           <form id="moodForm" autocomplete="off" hidden>
             <div class="mood-pick" role="radiogroup" aria-label="現在的心情">
-              <label><input type="radio" name="mood" value="😆" checked> 😆 開心</label>
+              <label><input type="radio" name="mood" value="😆"> 😆 開心</label>
               <label><input type="radio" name="mood" value="🥹"> 🥹 感動</label>
               <label><input type="radio" name="mood" value="🤯"> 🤯 爆炸</label>
               <label><input type="radio" name="mood" value="😴"> 😴 好累</label>
               <label><input type="radio" name="mood" value="💪"> 💪 有收穫</label>
-              <label><input type="radio" name="mood" value="❤️"> ❤️ 感謝</label>
+              <label><input type="radio" name="mood" value="❤️"> ❤️ 愛心</label>
+              <label><input type="radio" name="mood" value="⭐"> ⭐ 星星</label>
+              <label><input type="radio" name="mood" value="🎂"> 🎂 蛋糕</label>
+              <label><input type="radio" name="mood" value="😘"> 😘 飛吻</label>
+              <label><input type="radio" name="mood" value="🌹"> 🌹 玫瑰</label>
+              <label><input type="radio" name="mood" value="🎉"> 🎉 撒花</label>
             </div>
-            <textarea name="text" rows="4" maxlength="500" required aria-label="留言" placeholder="上完這學期的課，有什麼感想？寫在這裡，大家都看得到"></textarea>
+            <textarea name="text" rows="4" maxlength="500" aria-label="留言" placeholder="上完這學期的課，有什麼感想？寫在這裡，大家都看得到（也可以只送圖案）"></textarea>
             <div class="btn-row"><button class="btn btn-go" type="submit">💬 送出</button></div>
           </form>
           <div id="moodStatus" role="status"></div>
@@ -372,7 +377,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script src="vendor/plotly.min.js"></script>
-<script src="js/app.js?v=26"></script>
+<script src="js/app.js?v=27"></script>
 <script src="js/xmas.js?v=7"></script>
 </body>
 </html>
