@@ -8,7 +8,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Press+Start+2P&display=swap">
-<link rel="stylesheet" href="css/retro.css?v=36">
+<link rel="stylesheet" href="css/retro.css?v=37">
 </head>
 <body>
 
@@ -170,29 +170,20 @@
       <div class="win">
         <div class="win-title"><span>mood.exe ─ 寫下這學期的心情</span><span class="win-btns"><i>_</i><i>□</i><i>×</i></span></div>
         <div class="win-body">
-          <p>這學期的課上完了！學到什麼、哪裡卡關、想對老師或同學說的話，都可以寫在這裡。</p>
           <div class="memo" id="moodClosed"><b>⚠ 留言區尚未開通，請等老師公布。</b></div>
           <form id="moodForm" autocomplete="off" hidden>
-            <label class="field"><span class="f-label">暱稱（可不填，會顯示為「匿名同學」）</span><input type="text" name="name" maxlength="20"></label>
-            <fieldset class="custom-opts"><legend>現在的心情</legend>
-              <div class="mood-pick">
-                <label><input type="radio" name="mood" value="😆" checked> 😆 開心</label>
-                <label><input type="radio" name="mood" value="🥹"> 🥹 感動</label>
-                <label><input type="radio" name="mood" value="🤯"> 🤯 爆炸</label>
-                <label><input type="radio" name="mood" value="😴"> 😴 好累</label>
-                <label><input type="radio" name="mood" value="💪"> 💪 有收穫</label>
-                <label><input type="radio" name="mood" value="❤️"> ❤️ 感謝</label>
-              </div></fieldset>
-            <label class="field"><span class="f-label">留言（最多 500 字）</span><textarea name="text" rows="5" maxlength="500" required></textarea></label>
-            <div class="btn-row"><button class="btn btn-go" type="submit">💬 送出留言</button>
-              <span class="tiny">留言會公開顯示，請不要填寫學號、電話等個人資料。</span></div>
+            <div class="mood-pick" role="radiogroup" aria-label="現在的心情">
+              <label><input type="radio" name="mood" value="😆" checked> 😆 開心</label>
+              <label><input type="radio" name="mood" value="🥹"> 🥹 感動</label>
+              <label><input type="radio" name="mood" value="🤯"> 🤯 爆炸</label>
+              <label><input type="radio" name="mood" value="😴"> 😴 好累</label>
+              <label><input type="radio" name="mood" value="💪"> 💪 有收穫</label>
+              <label><input type="radio" name="mood" value="❤️"> ❤️ 感謝</label>
+            </div>
+            <textarea name="text" rows="4" maxlength="500" required aria-label="留言" placeholder="上完這學期的課，有什麼感想？寫在這裡，大家都看得到"></textarea>
+            <div class="btn-row"><button class="btn btn-go" type="submit">💬 送出</button></div>
           </form>
-        </div>
-      </div>
-      <div class="win" id="moodBoard" hidden>
-        <div class="win-title"><span>大家的留言</span></div>
-        <div class="win-body">
-          <div class="btn-row"><span id="moodStatus" role="status"></span><button type="button" class="btn btn-sm" id="moodReload">重新整理</button></div>
+          <div id="moodStatus" role="status"></div>
           <div id="moodList"></div>
         </div>
       </div>
@@ -381,7 +372,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script src="vendor/plotly.min.js"></script>
-<script src="js/app.js?v=25"></script>
+<script src="js/app.js?v=26"></script>
 <script src="js/xmas.js?v=7"></script>
 </body>
 </html>

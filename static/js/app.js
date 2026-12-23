@@ -905,35 +905,34 @@ async function moodRequest(opts) {
   const r = await fetch($("#page-mood").dataset.api.trim(), opts);
   const d = await r.json();
   if (!d.ok) throw new Error(d.error || "留言區暫時無法使用");
-  $("#moodStatus").textContent = d.messages.length ? `共 ${d.messages.length} 則留言` : "還沒有人留言，來當第一個吧！";
-  $("#moodList").innerHTML = d.messages.map((m) => {
+  $("#moodStatus").textContent = d.messages.length ? "" : "還沒有人留言，來當第一個吧！";
+  $("#moodList").innerHTML = d.messages.map((m) => {   // 由舊到新，新留言接在最下面
     const t = new Date(m.time);
-    return `<article class="mood-msg"><div class="mood-head"><span class="mood-face">${esc(m.mood)}</span> <b>${esc(m.name)}</b>` +
-      `<span class="tiny">${isNaN(t) ? "" : esc(t.toLocaleString("zh-TW", { dateStyle: "medium", timeStyle: "short" }))}</span></div><p>${esc(m.text)}</p></article>`;
+    return `<article class="mood-msg"><p><span class="mood-face">${esc(m.mood)}</span> ${esc(m.text)}</p>` +
+      `<span class="tiny">${isNaN(t) ? "" : esc(t.toLocaleString("zh-TW", { dateStyle: "medium", timeStyle: "short" }))}</span></article>`;
   }).join("");
 }
 async function loadMood() {
   if (!$("#page-mood").dataset.api.trim()) return;
   $("#moodClosed").hidden = true;
-  $("#moodForm").hidden = $("#moodBoard").hidden = false;
+  $("#moodForm").hidden = false;
   $("#moodStatus").textContent = "留言載入中…";
-  try { await moodRequest(); } catch (e) { $("#moodStatus").textContent = "⚠ 留言載入失敗，請檢查網路後按「重新整理」。"; }
+  try { await moodRequest(); } catch (e) { $("#moodStatus").textContent = "⚠ 留言載入失敗，請檢查網路後重新整理網頁。"; }
 }
-$("#moodReload").addEventListener("click", loadMood);
 $("#moodForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const f = e.target, btn = $("button[type=submit]", f), d = new FormData(f);
-  const text = d.get("text").trim();
+  const f = e.target, btn = $("button[type=submit]", f), text = f.elements.text.value.trim();
   if (!text) { toast("請先寫下留言", true); return; }
   btn.disabled = true; btn.textContent = "送出中…";
   try {
     // 字串 body 會以 text/plain 送出，Apps Script 不支援 JSON 的 CORS 預檢
-    await moodRequest({ method: "POST", body: JSON.stringify({ name: d.get("name"), mood: d.get("mood"), text }) });
+    await moodRequest({ method: "POST", body: JSON.stringify({ mood: f.elements.mood.value, text }) });
     f.elements.text.value = "";
-    toast("留言已送出，謝謝你！");
+    const last = $("#moodList").lastElementChild;
+    if (last) last.scrollIntoView({ block: "center" });
   } catch (err) {
-    toast("無法確認留言是否送出，請先按「重新整理」看看，沒有出現再送一次。", true);
-  } finally { btn.disabled = false; btn.textContent = "💬 送出留言"; }
+    toast("無法確認留言是否送出。請先複製內容，重新整理網頁看看，沒有出現再送一次。", true);
+  } finally { btn.disabled = false; btn.textContent = "💬 送出"; }
 });
 
 // 首頁期末作業倒數：index.html 的 #fpcDeadline 填 data-deadline（例如 2027-01-08T23:59）就會顯示日期並倒數
